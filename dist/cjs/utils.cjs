@@ -486,6 +486,56 @@ function getFileExtension(e) {
 function getFileName(e) {
     return path.basename(e);
 }
+function getExtensionFromSource(source) {
+    const name = typeof source === "string" ? source : source.filename;
+    try {
+        const url = new URL(name);
+        if (url.protocol === "http:" || url.protocol === "https:") {
+            return path.extname(url.pathname).slice(1).toLowerCase();
+        }
+    }
+    catch (_a) { }
+    return path.extname(name).slice(1).toLowerCase();
+}
+async function downloadAttachmentFromUrl(urlStr) {
+    try {
+        const response = await fetch(urlStr);
+        if (!response.ok)
+            return null;
+        const buffer = Buffer.from(await response.arrayBuffer());
+        let filename = "downloaded_file";
+        const cd = response.headers.get("content-disposition");
+        if (cd) {
+            const match = cd.match(/filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/);
+            if (match)
+                filename = match[1].replace(/['"]/g, "");
+        }
+        if (filename === "downloaded_file" || !filename.includes(".")) {
+            try {
+                const urlObj = new URL(urlStr);
+                const nameFromPath = urlObj.pathname.split("/").pop();
+                if (nameFromPath && nameFromPath.includes("."))
+                    filename = nameFromPath;
+                else
+                    filename = `downloaded_file${path.extname(nameFromPath || "") || ".bin"}`;
+            }
+            catch (_a) {
+                filename = "downloaded_file.bin";
+            }
+        }
+        const metadata = { totalSize: buffer.length };
+        try {
+            const imgMeta = await sharp(buffer).metadata();
+            metadata.width = imgMeta.width;
+            metadata.height = imgMeta.height;
+        }
+        catch (_b) { }
+        return { data: buffer, filename, metadata };
+    }
+    catch (_c) {
+        return null;
+    }
+}
 function removeUndefinedKeys(e) {
     for (const t in e)
         if (e[t] === undefined)
@@ -653,12 +703,14 @@ exports.decodeBase64ToBuffer = decodeBase64ToBuffer;
 exports.decodeEventData = decodeEventData;
 exports.decodeUnit8Array = decodeUnit8Array;
 exports.decryptResp = decryptResp;
+exports.downloadAttachmentFromUrl = downloadAttachmentFromUrl;
 exports.encodeAES = encodeAES;
 exports.encryptPin = encryptPin;
 exports.formatTime = formatTime;
 exports.generateZaloUUID = generateZaloUUID;
 exports.getClientMessageType = getClientMessageType;
 exports.getDefaultHeaders = getDefaultHeaders;
+exports.getExtensionFromSource = getExtensionFromSource;
 exports.getFileExtension = getFileExtension;
 exports.getFileName = getFileName;
 exports.getFileSize = getFileSize;

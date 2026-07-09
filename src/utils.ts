@@ -121,10 +121,10 @@ export class ParamsEncryptor {
     getParams() {
         return this.zcid
             ? {
-                  zcid: this.zcid,
-                  zcid_ext: this.zcid_ext,
-                  enc_ver: this.enc_ver,
-              }
+                zcid: this.zcid,
+                zcid_ext: this.zcid_ext,
+                enc_ver: this.enc_ver,
+            }
             : null;
     }
 
@@ -147,7 +147,7 @@ export class ParamsEncryptor {
         let s = Math.floor(Math.random() * (a - n + 1)) + n;
         if (s > 12) {
             let e = "";
-            for (; s > 0; ) {
+            for (; s > 0;) {
                 e += Math.random()
                     .toString(16)
                     .substr(2, s > 12 ? 12 : s);
@@ -536,6 +536,54 @@ export function getFileExtension(e: string) {
 
 export function getFileName(e: string) {
     return path.basename(e);
+}
+
+export function getExtensionFromSource(source: AttachmentSource): string {
+    const name = typeof source === "string" ? source : source.filename;
+    try {
+        const url = new URL(name);
+        if (url.protocol === "http:" || url.protocol === "https:") {
+            return path.extname(url.pathname).slice(1).toLowerCase();
+        }
+    } catch { }
+    return path.extname(name).slice(1).toLowerCase();
+}
+
+export async function downloadAttachmentFromUrl(urlStr: string): Promise<AttachmentSource | null> {
+    try {
+        const response = await fetch(urlStr);
+        if (!response.ok) return null;
+
+        const buffer = Buffer.from(await response.arrayBuffer());
+
+        let filename = "downloaded_file";
+        const cd = response.headers.get("content-disposition");
+        if (cd) {
+            const match = cd.match(/filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/);
+            if (match) filename = match[1].replace(/['"]/g, "");
+        }
+        if (filename === "downloaded_file" || !filename.includes(".")) {
+            try {
+                const urlObj = new URL(urlStr);
+                const nameFromPath = urlObj.pathname.split("/").pop();
+                if (nameFromPath && nameFromPath.includes(".")) filename = nameFromPath;
+                else filename = `downloaded_file${path.extname(nameFromPath || "") || ".bin"}`;
+            } catch {
+                filename = "downloaded_file.bin";
+            }
+        }
+
+        const metadata: { totalSize: number; width?: number; height?: number } = { totalSize: buffer.length };
+        try {
+            const imgMeta = await sharp(buffer).metadata();
+            metadata.width = imgMeta.width;
+            metadata.height = imgMeta.height;
+        } catch { }
+
+        return { data: buffer, filename, metadata } as AttachmentSource;
+    } catch {
+        return null;
+    }
 }
 
 export function removeUndefinedKeys(e: Record<string, unknown>) {

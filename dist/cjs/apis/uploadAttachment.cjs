@@ -48,6 +48,15 @@ const uploadAttachmentFactory = utils.apiFactory()((api, ctx, utils$1) => {
             throw new ZaloApiError.ZaloApiError("Exceed maximum file of " + sharefile.max_file);
         if (!threadId)
             throw new ZaloApiError.ZaloApiError("Missing threadId");
+        sources = await Promise.all(sources.map(async (s) => {
+            if (typeof s === "string" && /^https?:\/\//i.test(s)) {
+                const downloaded = await utils.downloadAttachmentFromUrl(s);
+                if (!downloaded)
+                    throw new ZaloApiError.ZaloApiError(`Failed to download attachment from URL: ${s}`);
+                return downloaded;
+            }
+            return s;
+        }));
         const chunkSize = ctx.settings.features.sharefile.chunk_size_file;
         const isGroupMessage = type == Enum.ThreadType.Group;
         const attachmentsData = [];

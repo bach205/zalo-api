@@ -242,14 +242,22 @@ const sendMessageFactory = utils.apiFactory()((api, ctx, utils$1) => {
             attachments = [attachments];
         if (attachments.length == 0)
             throw new ZaloApiError.ZaloApiError("Missing attachments");
+        attachments = await Promise.all(attachments.map(async (att) => {
+            if (typeof att === "string" && /^https?:\/\//i.test(att)) {
+                const downloaded = await utils.downloadAttachmentFromUrl(att);
+                if (!downloaded)
+                    throw new ZaloApiError.ZaloApiError(`Failed to download attachment from URL: ${att}`);
+                return downloaded;
+            }
+            return att;
+        }));
         const firstSource = attachments[0];
-        const isFilePath = typeof firstSource == "string";
-        const firstExtFile = utils.getFileExtension(isFilePath ? firstSource : firstSource.filename);
+        const firstExtFile = utils.getExtensionFromSource(firstSource);
         const isSingleFile = attachments.length == 1;
         const isGroupMessage = type == Enum.ThreadType.Group;
         const canBeDesc = isSingleFile && ["jpg", "jpeg", "png", "webp"].includes(firstExtFile);
-        const gifFiles = attachments.filter((e) => utils.getFileExtension(typeof e == "string" ? e : e.filename) == "gif");
-        attachments = attachments.filter((e) => utils.getFileExtension(typeof e == "string" ? e : e.filename) != "gif");
+        const gifFiles = attachments.filter((e) => utils.getExtensionFromSource(e) == "gif");
+        attachments = attachments.filter((e) => utils.getExtensionFromSource(e) != "gif");
         const uploadAttachment = attachments.length == 0 ? [] : await api.uploadAttachment(attachments, threadId, type);
         const attachmentsData = [];
         let indexInGroupLayout = uploadAttachment.length - 1;
@@ -435,7 +443,7 @@ const sendMessageFactory = utils.apiFactory()((api, ctx, utils$1) => {
             attachment: [],
         };
         if (attachments && attachments.length > 0) {
-            const firstExtFile = utils.getFileExtension(typeof attachments[0] == "string" ? attachments[0] : attachments[0].filename);
+            const firstExtFile = utils.getExtensionFromSource(attachments[0]);
             const isSingleFile = attachments.length == 1;
             const canBeDesc = isSingleFile && ["jpg", "jpeg", "png", "webp"].includes(firstExtFile);
             if ((!canBeDesc && msg.length > 0) || (msg.length > 0 && quote)) {

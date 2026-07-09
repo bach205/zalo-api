@@ -5,6 +5,7 @@ import { ZaloApiError } from "../Errors/ZaloApiError.js";
 import { ThreadType, type AttachmentSource } from "../models/index.js";
 import {
     apiFactory,
+    downloadAttachmentFromUrl,
     getFileExtension,
     getFileName,
     getFileSize,
@@ -67,7 +68,8 @@ export type FileData = {
     totalSize: number;
 };
 
-export type UploadAttachmentType = UploadAttachmentImageResponse | UploadAttachmentVideoResponse | UploadAttachmentFileResponse;
+export type UploadAttachmentType =
+    UploadAttachmentImageResponse | UploadAttachmentVideoResponse | UploadAttachmentFileResponse;
 export type UploadAttachmentResponse = UploadAttachmentType[];
 
 type RawResponse = {
@@ -164,6 +166,17 @@ export const uploadAttachmentFactory = apiFactory()((api, ctx, utils) => {
         if (sources.length == 0) throw new ZaloApiError("Missing sources");
         if (isExceedMaxFile(sources.length)) throw new ZaloApiError("Exceed maximum file of " + sharefile.max_file);
         if (!threadId) throw new ZaloApiError("Missing threadId");
+
+        sources = await Promise.all(
+            sources.map(async (s) => {
+                if (typeof s === "string" && /^https?:\/\//i.test(s)) {
+                    const downloaded = await downloadAttachmentFromUrl(s);
+                    if (!downloaded) throw new ZaloApiError(`Failed to download attachment from URL: ${s}`);
+                    return downloaded as AttachmentSource;
+                }
+                return s;
+            }),
+        );
 
         const chunkSize = ctx.settings!.features.sharefile.chunk_size_file;
         const isGroupMessage = type == ThreadType.Group;

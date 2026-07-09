@@ -367,7 +367,7 @@ export async function getMd5LargeFileObject(source, fileSize) {
     return new Promise((resolve) => {
         let currentChunk = 0;
         const chunkSize = 2097152, // Read in chunks of 2MB
-        chunks = Math.ceil(fileSize / chunkSize), spark = new SparkMD5.ArrayBuffer();
+            chunks = Math.ceil(fileSize / chunkSize), spark = new SparkMD5.ArrayBuffer();
         function loadNext() {
             const start = currentChunk * chunkSize, end = start + chunkSize >= fileSize ? fileSize : start + chunkSize;
             spark.append(new Uint8Array(buffer.subarray(start, end)).buffer);
@@ -482,6 +482,56 @@ export function getFileExtension(e) {
 }
 export function getFileName(e) {
     return path.basename(e);
+}
+export function getExtensionFromSource(source) {
+    const name = typeof source === "string" ? source : source.filename;
+    try {
+        const url = new URL(name);
+        if (url.protocol === "http:" || url.protocol === "https:") {
+            return path.extname(url.pathname).slice(1).toLowerCase();
+        }
+    }
+    catch (_a) { }
+    return path.extname(name).slice(1).toLowerCase();
+}
+export async function downloadAttachmentFromUrl(urlStr) {
+    try {
+        const response = await fetch(urlStr);
+        if (!response.ok)
+            return null;
+        const buffer = Buffer.from(await response.arrayBuffer());
+        let filename = "downloaded_file";
+        const cd = response.headers.get("content-disposition");
+        if (cd) {
+            const match = cd.match(/filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/);
+            if (match)
+                filename = match[1].replace(/['"]/g, "");
+        }
+        if (filename === "downloaded_file" || !filename.includes(".")) {
+            try {
+                const urlObj = new URL(urlStr);
+                const nameFromPath = urlObj.pathname.split("/").pop();
+                if (nameFromPath && nameFromPath.includes("."))
+                    filename = nameFromPath;
+                else
+                    filename = `downloaded_file${path.extname(nameFromPath || "") || ".bin"}`;
+            }
+            catch (_a) {
+                filename = "downloaded_file.bin";
+            }
+        }
+        const metadata = { totalSize: buffer.length };
+        try {
+            const imgMeta = await sharp(buffer).metadata();
+            metadata.width = imgMeta.width;
+            metadata.height = imgMeta.height;
+        }
+        catch (_b) { }
+        return { data: buffer, filename, metadata };
+    }
+    catch (_c) {
+        return null;
+    }
 }
 export function removeUndefinedKeys(e) {
     for (const t in e)

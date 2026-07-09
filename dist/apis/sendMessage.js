@@ -2,7 +2,7 @@ import FormData from "form-data";
 import fs from "node:fs/promises";
 import { ZaloApiError } from "../Errors/ZaloApiError.js";
 import { ThreadType } from "../models/index.js";
-import { apiFactory, getClientMessageType, getFileExtension, getFileName, getGifMetaData, getMd5LargeFileObject, removeUndefinedKeys, resolveResponse, } from "../utils.js";
+import { apiFactory, downloadAttachmentFromUrl, getClientMessageType, getExtensionFromSource, getFileExtension, getFileName, getGifMetaData, getMd5LargeFileObject, removeUndefinedKeys, resolveResponse, } from "../utils.js";
 const attachmentUrlType = {
     image: "photo_original/send?",
     gif: "gif?",
@@ -234,14 +234,23 @@ export const sendMessageFactory = apiFactory()((api, ctx, utils) => {
             attachments = [attachments];
         if (attachments.length == 0)
             throw new ZaloApiError("Missing attachments");
+        attachments = await Promise.all(attachments.map(async (att) => {
+            if (typeof att === "string" && /^https?:\/\//i.test(att)) {
+                const downloaded = await downloadAttachmentFromUrl(att);
+                if (!downloaded)
+                    throw new ZaloApiError(`Failed to download attachment from URL: ${att}`);
+                return downloaded;
+            }
+            return att;
+        }));
         const firstSource = attachments[0];
         const isFilePath = typeof firstSource == "string";
-        const firstExtFile = getFileExtension(isFilePath ? firstSource : firstSource.filename);
+        const firstExtFile = getExtensionFromSource(firstSource);
         const isSingleFile = attachments.length == 1;
         const isGroupMessage = type == ThreadType.Group;
         const canBeDesc = isSingleFile && ["jpg", "jpeg", "png", "webp"].includes(firstExtFile);
-        const gifFiles = attachments.filter((e) => getFileExtension(typeof e == "string" ? e : e.filename) == "gif");
-        attachments = attachments.filter((e) => getFileExtension(typeof e == "string" ? e : e.filename) != "gif");
+        const gifFiles = attachments.filter((e) => getExtensionFromSource(e) == "gif");
+        attachments = attachments.filter((e) => getExtensionFromSource(e) != "gif");
         const uploadAttachment = attachments.length == 0 ? [] : await api.uploadAttachment(attachments, threadId, type);
         const attachmentsData = [];
         let indexInGroupLayout = uploadAttachment.length - 1;
@@ -427,7 +436,7 @@ export const sendMessageFactory = apiFactory()((api, ctx, utils) => {
             attachment: [],
         };
         if (attachments && attachments.length > 0) {
-            const firstExtFile = getFileExtension(typeof attachments[0] == "string" ? attachments[0] : attachments[0].filename);
+            const firstExtFile = getExtensionFromSource(attachments[0]);
             const isSingleFile = attachments.length == 1;
             const canBeDesc = isSingleFile && ["jpg", "jpeg", "png", "webp"].includes(firstExtFile);
             if ((!canBeDesc && msg.length > 0) || (msg.length > 0 && quote)) {

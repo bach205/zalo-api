@@ -4,7 +4,9 @@ import { ZaloApiError } from "../Errors/ZaloApiError.js";
 import { ThreadType, type TMessage, type AttachmentSource } from "../models/index.js";
 import {
     apiFactory,
+    downloadAttachmentFromUrl,
     getClientMessageType,
+    getExtensionFromSource,
     getFileExtension,
     getFileName,
     getGifMetaData,
@@ -87,17 +89,17 @@ type UpthumbType = {
 
 type AttachmentData =
     | {
-          query?: Record<string, string>;
-          fileType: "image" | "video" | "others";
-          body: URLSearchParams;
-          params: Record<string, unknown>;
-      }
+        query?: Record<string, string>;
+        fileType: "image" | "video" | "others";
+        body: URLSearchParams;
+        params: Record<string, unknown>;
+    }
     | {
-          query?: Record<string, string>;
-          fileType: "gif";
-          body: Buffer;
-          headers: Record<string, string>;
-      };
+        query?: Record<string, string>;
+        fileType: "gif";
+        body: Buffer;
+        headers: Record<string, string>;
+    };
 
 export enum TextStyle {
     Bold = "b",
@@ -117,19 +119,19 @@ export enum TextStyle {
 
 export type Style =
     | {
-          start: number;
-          len: number;
-          st: Exclude<TextStyle, TextStyle.Indent>;
-      }
+        start: number;
+        len: number;
+        st: Exclude<TextStyle, TextStyle.Indent>;
+    }
     | {
-          start: number;
-          len: number;
-          st: TextStyle.Indent;
-          /**
-           * Number of spaces used for indentation.
-           */
-          indentSize?: number;
-      };
+        start: number;
+        len: number;
+        st: TextStyle.Indent;
+        /**
+         * Number of spaces used for indentation.
+         */
+        indentSize?: number;
+    };
 
 export enum Urgency {
     Default,
@@ -270,16 +272,16 @@ export const sendMessageFactory = apiFactory()((api, ctx, utils) => {
         const mentionsFinal =
             Array.isArray(mentions) && type == ThreadType.Group
                 ? mentions
-                      .filter((m) => m.pos >= 0 && m.uid && m.len > 0)
-                      .map((m) => {
-                          totalMentionLen += m.len;
-                          return {
-                              pos: m.pos,
-                              uid: m.uid,
-                              len: m.len,
-                              type: m.uid == "-1" ? 1 : 0,
-                          };
-                      })
+                    .filter((m) => m.pos >= 0 && m.uid && m.len > 0)
+                    .map((m) => {
+                        totalMentionLen += m.len;
+                        return {
+                            pos: m.pos,
+                            uid: m.uid,
+                            len: m.len,
+                            type: m.uid == "-1" ? 1 : 0,
+                        };
+                    })
                 : [];
 
         if (totalMentionLen > msg.length) {
@@ -344,33 +346,33 @@ export const sendMessageFactory = apiFactory()((api, ctx, utils) => {
         const isMentionsValid = mentionsFinal.length > 0 && isGroupMessage;
         const params = quote
             ? {
-                  toid: isGroupMessage ? undefined : threadId,
-                  grid: isGroupMessage ? threadId : undefined,
-                  message: msg,
-                  clientId: Date.now(),
-                  mentionInfo: isMentionsValid ? JSON.stringify(mentionsFinal) : undefined,
-                  qmsgOwner: quote.uidFrom,
-                  qmsgId: quote.msgId,
-                  qmsgCliId: quote.cliMsgId,
-                  qmsgType: getClientMessageType(quote.msgType),
-                  qmsgTs: quote.ts,
-                  qmsg: typeof quote.content == "string" ? quote.content : prepareQMSG(quote),
-                  imei: isGroupMessage ? undefined : ctx.imei,
-                  visibility: isGroupMessage ? 0 : undefined,
-                  qmsgAttach: isGroupMessage ? JSON.stringify(prepareQMSGAttach(quote)) : undefined,
-                  qmsgTTL: quote.ttl,
-                  ttl: ttl ?? 0,
-              }
+                toid: isGroupMessage ? undefined : threadId,
+                grid: isGroupMessage ? threadId : undefined,
+                message: msg,
+                clientId: Date.now(),
+                mentionInfo: isMentionsValid ? JSON.stringify(mentionsFinal) : undefined,
+                qmsgOwner: quote.uidFrom,
+                qmsgId: quote.msgId,
+                qmsgCliId: quote.cliMsgId,
+                qmsgType: getClientMessageType(quote.msgType),
+                qmsgTs: quote.ts,
+                qmsg: typeof quote.content == "string" ? quote.content : prepareQMSG(quote),
+                imei: isGroupMessage ? undefined : ctx.imei,
+                visibility: isGroupMessage ? 0 : undefined,
+                qmsgAttach: isGroupMessage ? JSON.stringify(prepareQMSGAttach(quote)) : undefined,
+                qmsgTTL: quote.ttl,
+                ttl: ttl ?? 0,
+            }
             : {
-                  message: msg,
-                  clientId: Date.now(),
-                  mentionInfo: isMentionsValid ? JSON.stringify(mentionsFinal) : undefined,
-                  imei: isGroupMessage ? undefined : ctx.imei,
-                  ttl: ttl ?? 0,
-                  visibility: isGroupMessage ? 0 : undefined,
-                  toid: isGroupMessage ? undefined : threadId,
-                  grid: isGroupMessage ? threadId : undefined,
-              };
+                message: msg,
+                clientId: Date.now(),
+                mentionInfo: isMentionsValid ? JSON.stringify(mentionsFinal) : undefined,
+                imei: isGroupMessage ? undefined : ctx.imei,
+                ttl: ttl ?? 0,
+                visibility: isGroupMessage ? 0 : undefined,
+                toid: isGroupMessage ? undefined : threadId,
+                grid: isGroupMessage ? threadId : undefined,
+            };
 
         handleStyles(params, styles);
         handleUrgency(params, urgency);
@@ -403,17 +405,29 @@ export const sendMessageFactory = apiFactory()((api, ctx, utils) => {
         if (!attachments) throw new ZaloApiError("Missing attachments");
         if (!Array.isArray(attachments)) attachments = [attachments];
         if (attachments.length == 0) throw new ZaloApiError("Missing attachments");
+
+        attachments = await Promise.all(
+            attachments.map(async (att) => {
+                if (typeof att === "string" && /^https?:\/\//i.test(att)) {
+                    const downloaded = await downloadAttachmentFromUrl(att);
+                    if (!downloaded) throw new ZaloApiError(`Failed to download attachment from URL: ${att}`);
+                    return downloaded as AttachmentSource;
+                }
+                return att;
+            }),
+        );
+
         const firstSource = attachments[0];
         const isFilePath = typeof firstSource == "string";
 
-        const firstExtFile = getFileExtension(isFilePath ? firstSource : firstSource.filename);
+        const firstExtFile = getExtensionFromSource(firstSource);
         const isSingleFile = attachments.length == 1;
         const isGroupMessage = type == ThreadType.Group;
 
         const canBeDesc = isSingleFile && ["jpg", "jpeg", "png", "webp"].includes(firstExtFile);
 
-        const gifFiles = attachments.filter((e) => getFileExtension(typeof e == "string" ? e : e.filename) == "gif");
-        attachments = attachments.filter((e) => getFileExtension(typeof e == "string" ? e : e.filename) != "gif");
+        const gifFiles = attachments.filter((e) => getExtensionFromSource(e) == "gif");
+        attachments = attachments.filter((e) => getExtensionFromSource(e) != "gif");
 
         const uploadAttachment = attachments.length == 0 ? [] : await api.uploadAttachment(attachments, threadId, type);
 
@@ -640,9 +654,7 @@ export const sendMessageFactory = apiFactory()((api, ctx, utils) => {
         };
 
         if (attachments && attachments.length > 0) {
-            const firstExtFile = getFileExtension(
-                typeof attachments[0] == "string" ? attachments[0] : attachments[0].filename,
-            );
+            const firstExtFile = getExtensionFromSource(attachments[0]);
             const isSingleFile = attachments.length == 1;
 
             const canBeDesc = isSingleFile && ["jpg", "jpeg", "png", "webp"].includes(firstExtFile);

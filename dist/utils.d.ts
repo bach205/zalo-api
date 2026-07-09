@@ -104,6 +104,8 @@ export declare function formatTime(format: string, timestamp?: number): string;
 export declare function getFullTimeFromMillisecond(e: number): string;
 export declare function getFileExtension(e: string): string;
 export declare function getFileName(e: string): string;
+export declare function getExtensionFromSource(source: AttachmentSource): string;
+export declare function downloadAttachmentFromUrl(urlStr: string): Promise<AttachmentSource | null>;
 export declare function removeUndefinedKeys(e: Record<string, unknown>): Record<string, unknown>;
 export declare function getGroupEventType(act: string): GroupEventType;
 export declare function getFriendEventType(act: string): FriendEventType;
