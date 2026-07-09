@@ -88,9 +88,9 @@ class ParamsEncryptor {
         const t = (e, t) => {
             const { even: n } = ParamsEncryptor.processStr(e), { even: a, odd: s } = ParamsEncryptor.processStr(t);
             if (!n || !a || !s)
-                return !1;
+                return false;
             const i = n.slice(0, 8).join("") + a.slice(0, 12).join("") + s.reverse().slice(0, 12).join("");
-            return (this.encryptKey = i), !0;
+            return (this.encryptKey = i), true;
         };
         if (!this.zcid || !this.zcid_ext)
             throw new ZaloApiError.ZaloApiError("createEncryptKey: zcid or zcid_ext is null");
@@ -104,7 +104,7 @@ class ParamsEncryptor {
             if (e < 3)
                 this.createEncryptKey(e + 1);
         }
-        return !0;
+        return true;
     }
     getParams() {
         return this.zcid
@@ -262,14 +262,29 @@ async function request(ctx, url, options, raw = false) {
     }
     const _options = Object.assign(Object.assign({}, (options !== null && options !== void 0 ? options : {})), (isBun ? { proxy: ctx.options.agent } : { agent: ctx.options.agent }));
     const response = await ctx.options.polyfill(url, _options);
-    const setCookieRaw = response.headers.get("set-cookie");
-    if (setCookieRaw && !raw) {
-        const splitCookies = setCookieRaw.split(", ");
-        for (const cookie of splitCookies) {
+    if (!raw) {
+        let cookies = [];
+        if (typeof response.headers.getSetCookie === "function") {
+            cookies = response.headers.getSetCookie();
+        }
+        else {
+            const setCookieRaw = response.headers.get("set-cookie");
+            if (setCookieRaw) {
+                cookies = setCookieRaw.split(", ");
+            }
+        }
+        for (const cookie of cookies) {
             const parsed = toughCookie.Cookie.parse(cookie);
             try {
-                if (parsed)
-                    await ctx.cookie.setCookie(parsed, origin);
+                if (parsed) {
+                    let cookieUrl = origin;
+                    if (parsed.domain) {
+                        const domain = parsed.domain.replace(/^\./, "");
+                        const protocol = origin.startsWith("https:") ? "https:" : "http:";
+                        cookieUrl = `${protocol}//${domain}`;
+                    }
+                    await ctx.cookie.setCookie(parsed, cookieUrl);
+                }
             }
             catch (error) {
                 logger(ctx).error(error);

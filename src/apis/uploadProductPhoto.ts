@@ -67,7 +67,7 @@ export const uploadProductPhotoFactory = apiFactory<UploadProductPhotoResponse>(
             {
                 method: "POST",
                 headers: formData.getHeaders(),
-                body: formData.getBuffer(),
+                body: formData.getBuffer() as any,
             },
         );
 

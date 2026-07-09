@@ -74,7 +74,7 @@ function prepareQMSG(quote: SendMessageQuote) {
 
 type SendType = {
     url: string;
-    body?: BodyInit | null;
+    body?: any;
     headers?: Record<string, string>;
 };
 
@@ -258,7 +258,7 @@ export const sendMessageFactory = apiFactory()((api, ctx, utils) => {
             {
                 method: "POST",
                 headers: formData.getHeaders(),
-                body: formData.getBuffer(),
+                body: formData.getBuffer() as any,
             },
         );
 

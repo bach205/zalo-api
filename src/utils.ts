@@ -293,13 +293,29 @@ export async function request(ctx: ContextBase, url: string, options?: RequestIn
     };
 
     const response = await ctx.options.polyfill(url, _options);
-    const setCookieRaw = response.headers.get("set-cookie");
-    if (setCookieRaw && !raw) {
-        const splitCookies = setCookieRaw.split(", ");
-        for (const cookie of splitCookies) {
+    if (!raw) {
+        let cookies: string[] = [];
+        if (typeof response.headers.getSetCookie === "function") {
+            cookies = response.headers.getSetCookie();
+        } else {
+            const setCookieRaw = response.headers.get("set-cookie");
+            if (setCookieRaw) {
+                cookies = setCookieRaw.split(", ");
+            }
+        }
+
+        for (const cookie of cookies) {
             const parsed = toughCookie.Cookie.parse(cookie);
             try {
-                if (parsed) await ctx.cookie.setCookie(parsed, origin);
+                if (parsed) {
+                    let cookieUrl = origin;
+                    if (parsed.domain) {
+                        const domain = parsed.domain.replace(/^\./, "");
+                        const protocol = origin.startsWith("https:") ? "https:" : "http:";
+                        cookieUrl = `${protocol}//${domain}`;
+                    }
+                    await ctx.cookie.setCookie(parsed, cookieUrl);
+                }
             } catch (error: unknown) {
                 logger(ctx).error(error);
             }

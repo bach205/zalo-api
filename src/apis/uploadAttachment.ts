@@ -301,7 +301,7 @@ export const uploadAttachmentFactory = apiFactory()((api, ctx, utils) => {
                             {
                                 method: "POST",
                                 headers: data.chunkContent[i].getHeaders(),
-                                body: data.chunkContent[i].getBuffer(),
+                                body: data.chunkContent[i].getBuffer() as any,
                             },
                         )
                         .then(async (response) => {
