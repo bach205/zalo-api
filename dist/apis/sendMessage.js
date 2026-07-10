@@ -133,7 +133,7 @@ export const sendMessageFactory = apiFactory()((api, ctx, utils) => {
                 };
             })
             : [];
-        if (totalMentionLen > msg.length) {
+        if (totalMentionLen > (msg === null || msg === void 0 ? void 0 : msg.length)) {
             throw new ZaloApiError("Invalid mentions: total mention characters exceed message length");
         }
         return {
@@ -163,7 +163,7 @@ export const sendMessageFactory = apiFactory()((api, ctx, utils) => {
         }
     }
     async function handleMessage({ msg, styles, urgency, mentions, quote, ttl }, threadId, type) {
-        if (!msg || msg.length == 0)
+        if (!msg || (msg === null || msg === void 0 ? void 0 : msg.length) == 0)
             throw new ZaloApiError("Missing message content");
         const isGroupMessage = type == ThreadType.Group;
         const { mentionsFinal, msgFinal } = handleMentions(type, msg, mentions);
@@ -439,7 +439,7 @@ export const sendMessageFactory = apiFactory()((api, ctx, utils) => {
             const firstExtFile = getExtensionFromSource(attachments[0]);
             const isSingleFile = attachments.length == 1;
             const canBeDesc = isSingleFile && ["jpg", "jpeg", "png", "webp"].includes(firstExtFile);
-            if ((!canBeDesc && msg.length > 0) || (msg.length > 0 && quote)) {
+            if ((!canBeDesc && (msg === null || msg === void 0 ? void 0 : msg.length) > 0) || ((msg === null || msg === void 0 ? void 0 : msg.length) > 0 && quote)) {
                 // send message and attachment separately
                 await handleMessage(message, threadId, type).then(async (data) => {
                     responses.message = (await send(data))[0];
@@ -451,7 +451,7 @@ export const sendMessageFactory = apiFactory()((api, ctx, utils) => {
             responses.attachment = await send(handledData);
             msg = "";
         }
-        if (msg.length > 0) {
+        if ((msg === null || msg === void 0 ? void 0 : msg.length) > 0) {
             const handledData = await handleMessage(message, threadId, type);
             responses.message = (await send(handledData))[0];
         }

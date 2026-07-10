@@ -367,7 +367,7 @@ export async function getMd5LargeFileObject(source, fileSize) {
     return new Promise((resolve) => {
         let currentChunk = 0;
         const chunkSize = 2097152, // Read in chunks of 2MB
-            chunks = Math.ceil(fileSize / chunkSize), spark = new SparkMD5.ArrayBuffer();
+        chunks = Math.ceil(fileSize / chunkSize), spark = new SparkMD5.ArrayBuffer();
         function loadNext() {
             const start = currentChunk * chunkSize, end = start + chunkSize >= fileSize ? fileSize : start + chunkSize;
             spark.append(new Uint8Array(buffer.subarray(start, end)).buffer);
