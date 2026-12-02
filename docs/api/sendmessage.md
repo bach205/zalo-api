@@ -25,9 +25,9 @@ description: Gửi tin nhắn văn bản
 * mentions `Mention[]?`
   * Mảng các object thông tin đề cập, chỉ hoạt động trong nhóm
 * attachments `string[]?`
-  * Đường dẫn của các tệp đính kèm
-* quote `Message?`
-  * đối tượng tin nhắn để trích dẫn
+  * Đường dẫn tệp local hoặc URL `http(s)` của các tệp đính kèm (có thể bỏ `msg` khi chỉ gửi tệp)
+* quote `SendMessageQuote?`
+  * dữ liệu tin nhắn để trích dẫn, truyền `message.data` (không truyền cả đối tượng `message`)
 * ttl `number?`
   * thời gian tồn tại của tin nhắn theo mili giây
 
@@ -147,7 +147,7 @@ api.listener.on("message", (message) => {
     if (!message.isSelf) {
         api.sendMessage({
             msg: "ok",
-            quote: message
+            quote: message.data
         }, message.threadId, message.type);
     }
 });
