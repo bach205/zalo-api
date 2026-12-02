@@ -37,7 +37,7 @@ async function loadLoginPage(ctx) {
 }
 async function getLoginInfo(ctx, version) {
     const form = new URLSearchParams();
-    form.append("continue", "https://zalo.me/pc");
+    form.append("continue", "https://chat.zalo.me/");
     form.append("v", version);
     return await request(ctx, "https://id.zalo.me/account/logininfo", {
         headers: {
@@ -51,7 +51,7 @@ async function getLoginInfo(ctx, version) {
             "sec-fetch-dest": "empty",
             "sec-fetch-mode": "cors",
             "sec-fetch-site": "same-origin",
-            Referer: "https://id.zalo.me/account?continue=https%3A%2F%2Fzalo.me%2Fpc",
+            Referer: "https://id.zalo.me/account?continue=https%3A%2F%2Fchat.zalo.me%2F",
             "Referrer-Policy": "strict-origin-when-cross-origin",
         },
         body: form,
@@ -63,7 +63,7 @@ async function getLoginInfo(ctx, version) {
 async function verifyClient(ctx, version) {
     const form = new URLSearchParams();
     form.append("type", "device");
-    form.append("continue", "https://zalo.me/pc");
+    form.append("continue", "https://chat.zalo.me/");
     form.append("v", version);
     return await request(ctx, "https://id.zalo.me/account/verify-client", {
         headers: {
@@ -77,7 +77,7 @@ async function verifyClient(ctx, version) {
             "sec-fetch-dest": "empty",
             "sec-fetch-mode": "cors",
             "sec-fetch-site": "same-origin",
-            Referer: "https://id.zalo.me/account?continue=https%3A%2F%2Fzalo.me%2Fpc",
+            Referer: "https://id.zalo.me/account?continue=https%3A%2F%2Fchat.zalo.me%2F",
             "Referrer-Policy": "strict-origin-when-cross-origin",
         },
         body: form,
@@ -88,7 +88,7 @@ async function verifyClient(ctx, version) {
 }
 async function generate(ctx, version) {
     const form = new URLSearchParams();
-    form.append("continue", "https://zalo.me/pc");
+    form.append("continue", "https://chat.zalo.me/");
     form.append("v", version);
     return await request(ctx, "https://id.zalo.me/account/authen/qr/generate", {
         headers: {
@@ -102,7 +102,7 @@ async function generate(ctx, version) {
             "sec-fetch-dest": "empty",
             "sec-fetch-mode": "cors",
             "sec-fetch-site": "same-origin",
-            Referer: "https://id.zalo.me/account?continue=https%3A%2F%2Fzalo.me%2Fpc",
+            Referer: "https://id.zalo.me/account?continue=https%3A%2F%2Fchat.zalo.me%2F",
             "Referrer-Policy": "strict-origin-when-cross-origin",
         },
         body: form,
