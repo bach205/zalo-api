@@ -6,7 +6,7 @@
         "url": "https://github.com/bach205"
     },
     "license": "MIT",
-    "description": "Thư viện API Zalo cá nhân (không chính thức) cho JavaScript/TypeScript, fork từ zalo-api-final.",
+    "description": "Thư viện API Zalo cá nhân (không chính thức) cho JavaScript/TypeScript",
     "main": "dist/index.js",
     "type": "module",
     "exports": {
