@@ -1,0 +1,79 @@
+$schema: https://api.gitbook.com/gitbook-docs.yaml
+site:
+  title: zalo-api-sdk
+  structure:
+    - type: section
+      key: section-bat-dau
+      title: Bắt đầu
+      path: bat-dau
+      default: true
+      children:
+        - type: space
+          key: space-tong-quan
+          title: Tổng quan
+          path: tong-quan
+          default: true
+          content:
+            directory: ./tong-quan
+            language: vi
+        - type: space
+          key: space-bat-dau
+          title: Bắt đầu
+          path: bat-dau
+          content:
+            directory: ./bat-dau
+            language: vi
+        - type: space
+          key: space-dang-nhap
+          title: Đăng nhập
+          path: dang-nhap
+          content:
+            directory: ./dang-nhap
+            language: vi
+    - type: section
+      key: section-huong-dan
+      title: Hướng dẫn
+      path: huong-dan
+      children:
+        - type: space
+          key: space-huong-dan
+          title: Hướng dẫn theo tác vụ
+          path: huong-dan
+          default: true
+          content:
+            directory: ./huong-dan
+            language: vi
+        - type: space
+          key: space-listener
+          title: Listener
+          path: listener
+          content:
+            directory: ./listener
+            language: vi
+    - type: section
+      key: section-tham-chieu
+      title: Tham chiếu
+      path: tham-chieu
+      children:
+        - type: space
+          key: space-api
+          title: API Methods
+          path: api
+          default: true
+          content:
+            directory: ./api
+            language: vi
+        - type: space
+          key: space-models
+          title: Models
+          path: models
+          content:
+            directory: ./models
+            language: vi
+        - type: space
+          key: space-tra-cuu
+          title: Hỏi đáp và tra cứu
+          path: tra-cuu
+          content:
+            directory: ./tra-cuu
+            language: vi
