@@ -1,5 +1,5 @@
 ---
-description: Cấu hình proxy cho zalo-api-final
+description: Cấu hình proxy cho zalo-api-sdk
 ---
 
 # Sử dụng Proxy
@@ -17,7 +17,7 @@ const zalo = new Zalo({
 Vì native fetch của NodeJS không hỗ trợ proxy nên phải thay thế nó bằng [node-fetch](https://www.npmjs.com/package/node-fetch)
 
 ```javascript
-import { Zalo } from "zalo-api-final";
+import { Zalo } from "zalo-api-sdk";
 import { HttpProxyAgent } from "http-proxy-agent";
 import nodefetch from "node-fetch";
 

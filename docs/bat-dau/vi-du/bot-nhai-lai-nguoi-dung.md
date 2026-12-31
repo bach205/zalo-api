@@ -6,7 +6,7 @@ description: Xây dựng bot nhại lại tin nhắn văn bản của người d
 
 ### Code mẫu
 
-<pre class="language-javascript" data-title="index.js"><code class="lang-javascript"><strong>import { Zalo } from "zalo-api-final";
+<pre class="language-javascript" data-title="index.js"><code class="lang-javascript"><strong>import { Zalo } from "zalo-api-sdk";
 </strong>
 const zalo = new Zalo({
     selfListen: false,

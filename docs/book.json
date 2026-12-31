@@ -1,7 +1,7 @@
 {
-  "title": "Zalo API Final Documentation",
+  "title": "Tài liệu zalo-api-sdk",
   "description": "Thư viện API Zalo không chính thức cho JavaScript - Tối ưu cho thị trường Việt Nam",
-  "author": "BSSC System",
+  "author": "bach205",
   "language": "vi",
   "root": ".",
   "structure": {
@@ -11,7 +11,7 @@
   "plugins": ["github"],
   "pluginsConfig": {
     "github": {
-      "url": "https://github.com/hiennguyen270995/zalo-node"
+      "url": "https://github.com/bach205/zalo-api"
     }
   }
 }

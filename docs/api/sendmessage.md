@@ -87,7 +87,7 @@ description: Gửi tin nhắn văn bản
 Gửi tin nhắn văn bản đến nhóm
 
 ```javascript
-import { ThreadType } from "zalo-api-final";
+import { ThreadType } from "zalo-api-sdk";
 
 api.sendMessage("Xin chào", "0000000000000000", ThreadType.Group);
 ```
@@ -95,7 +95,7 @@ api.sendMessage("Xin chào", "0000000000000000", ThreadType.Group);
 Gửi tin nhắn với định dạng và mức độ quan trọng tùy chỉnh
 
 ```javascript
-import { ThreadType, Urgency, TextStyle } from "zalo-api-final";
+import { ThreadType, Urgency, TextStyle } from "zalo-api-sdk";
 
 const text = "TIN QUAN TRỌNG!!!";
 
@@ -125,7 +125,7 @@ api.sendMessage({
 Gửi tin nhắn văn bản và đề cập người dùng khác
 
 ```javascript
-import { ThreadType } from "zalo-api-final";
+import { ThreadType } from "zalo-api-sdk";
 
 api.sendMessage({
     msg: "Xin chào @ZCA",

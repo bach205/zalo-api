@@ -40,7 +40,7 @@ description: Lắng nghe các sự kiện của nhóm
 Lắng nghe và in ra dữ liệu của sự kiện nhóm, khuyến khích kiểm tra type của sự kiện như code mẫu bên dưới để có được hỗ trợ tốt hơn cho **code-completion**
 
 ```javascript
-import { GroupEventType } from "zalo-api-final";
+import { GroupEventType } from "zalo-api-sdk";
 
 api.listener.on("group_event", (data) => {
     if (data.type == GroupEventType.JOIN_REQUEST) {

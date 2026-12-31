@@ -31,7 +31,7 @@ description: Gửi danh thiếp
 Gửi danh thiếp của tài khoản đã đăng nhập tới 1 nhóm
 
 ```javascript
-import { ThreadType } from "zalo-api-final";
+import { ThreadType } from "zalo-api-sdk";
 
 const threadId = "0000000000000000000";
 const loggedInId = api.getOwnId();

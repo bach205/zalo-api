@@ -57,7 +57,7 @@ export type CreatePollResponse = PollDetail;
 Tạo cuộc bình chọn mới
 
 ```typescript
-import type { CreatePollOptions } from "zalo-api-final";
+import type { CreatePollOptions } from "zalo-api-sdk";
 
 const groupId = "0000000000000000000";
 const options: CreatePollOptions = {

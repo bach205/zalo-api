@@ -33,7 +33,7 @@ description: Báo xấu
 Báo xấu người dùng
 
 ```javascript
-import { ReportReason } from "zalo-api-final";
+import { ReportReason } from "zalo-api-sdk";
 const userId = "0000000000000001"
 
 api.sendReport(

@@ -22,7 +22,7 @@ description: Ghim hoặc bỏ ghim các cuộc hội thoại
 Ghim cuộc hội thoại nhóm
 
 ```javascript
-import { ThreadType } from "zalo-api-final";
+import { ThreadType } from "zalo-api-sdk";
 
 const threadId = "0000000000000000000";
 
@@ -34,7 +34,7 @@ api.pinConversations(true, threadId, ThreadType.Group)
 Bỏ ghim cuộc hội thoại nhóm
 
 ```javascript
-import { ThreadType } from "zalo-api-final";
+import { ThreadType } from "zalo-api-sdk";
 
 const threadId = "0000000000000000000";
 

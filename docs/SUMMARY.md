@@ -2,6 +2,12 @@
 
 * [Giới thiệu](README.md)
 
+## Tổng quan
+
+* [zalo-api-sdk là gì?](tong-quan/zalo-api-sdk-la-gi.md)
+* [zalo-api-sdk khác gì Zalo Official Account API?](tong-quan/so-sanh.md)
+* [Dùng zalo-api-sdk có bị khóa tài khoản không?](tong-quan/an-toan-tai-khoan.md)
+
 ## 🚀 Bắt đầu
 
 * [Hướng dẫn](bat-dau/README.md)
@@ -15,6 +21,12 @@
 * [Đăng nhập với QRCode](dang-nhap/dang-nhap-voi-qrcode.md)
 * [Đăng nhập nhiều tài khoản](dang-nhap/dang-nhap-nhieu-tai-khoan.md)
 * [Sử dụng Proxy](dang-nhap/su-dung-proxy.md)
+
+## Hướng dẫn theo tác vụ
+
+* [Gửi tin nhắn Zalo bằng Node.js](huong-dan/gui-tin-nhan.md)
+* [Nhận tin nhắn Zalo theo thời gian thực](huong-dan/nhan-tin-nhan.md)
+* [Đồng bộ tin nhắn cũ từ điện thoại](huong-dan/dong-bo-tin-nhan-cu.md)
 
 ## 📡 Listener
 
@@ -147,3 +159,10 @@
 * [Undo](models/undo.md)
 * [User](models/user.md)
 * [ZBusiness](models/zbusiness.md)
+
+## Hỏi đáp và tra cứu
+
+* [Câu hỏi thường gặp](tra-cuu/faq.md)
+* [Xử lý lỗi](tra-cuu/xu-ly-loi.md)
+* [Thuật ngữ](tra-cuu/thuat-ngu.md)
+* [Nhật ký thay đổi](tra-cuu/nhat-ky-thay-doi.md)

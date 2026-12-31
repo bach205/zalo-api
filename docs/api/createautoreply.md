@@ -37,7 +37,7 @@ export type CreateAutoReplyResponse = {
 Cấu hình tự động trả lời trong khoảng từ 18 giờ đến 7 giờ 30 hôm sau
 
 ```typescript
-import { AutoReplyScope } from "zalo-api-final";
+import { AutoReplyScope } from "zalo-api-sdk";
 
 const startTime = new Date();
 const endTime = new Date();

@@ -23,7 +23,7 @@ description: Gửi sticker/nhãn dán
 Gửi sticker `"xin chào"`
 
 ```javascript
-import { ThreadType } from "zalo-api-final"
+import { ThreadType } from "zalo-api-sdk"
 
 // tìm sticker "hello", lấy và gửi sticker đầu tiên tìm thấy
 api.getStickers("hello")

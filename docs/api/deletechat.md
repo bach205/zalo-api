@@ -43,7 +43,7 @@ export type DeleteChatLastMessage = {
 ### Examples
 
 ```typescript
-import { ThreadType } from "zalo-api-final";
+import { ThreadType } from "zalo-api-sdk";
 
 const threadId = "00000000000000";
 

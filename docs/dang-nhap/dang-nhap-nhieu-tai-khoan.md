@@ -12,7 +12,7 @@ Dưới chỉ mẫu cho **loginQR**, **login** với **cookie** vẫn hỗ trợ
 
 {% code title="index.js" %}
 ```javascript
-import { Zalo } from "zalo-api-final";
+import { Zalo } from "zalo-api-sdk";
 
 // Cấu hình chung
 const zalo = new Zalo({

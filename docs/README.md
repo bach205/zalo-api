@@ -2,7 +2,7 @@
 
 Một API Zalo không chính thức cho JavaScript
 
-## Zalo API Final
+## zalo-api-sdk
 
 Là một thư viện cung cấp các API (unofficial) hỗ trợ bạn xây dựng 1 bot chat Zalo bằng chính tài khoản cá nhân của bạn.
 
@@ -32,12 +32,12 @@ Lưu ý: việc sử dụng thư viện này đồng nghĩa với việc bạn �
 
 Với Bun:
 ```bash
-bun install zalo-api-final
+bun install zalo-api-sdk
 ```
 
 Với NPM:
 ```bash
-npm install zalo-api-final
+npm install zalo-api-sdk
 ```
 
 ### Bắt đầu

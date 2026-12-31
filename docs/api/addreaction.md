@@ -43,7 +43,7 @@ export type AddReactionDestination = {
 Thả cảm xúc vào tin nhắn
 
 ```typescript
-import { Reactions } from "zalo-api-final";
+import { Reactions } from "zalo-api-sdk";
 
 // thả cảm xúc HAHA vào tất cả tin nhắn văn bản gửi đến có chứa ":)"
 api.listener.on("message", (message) => {

@@ -32,7 +32,7 @@ export type AddUnreadMarkResponse = {
 Đánh dấu chưa đọc 1 nhóm
 
 ```typescript
-import { ThreadType } from "zalo-api-final";
+import { ThreadType } from "zalo-api-sdk";
 
 api
     .addUnreadMark("000000000000000000", ThreadType.Group)

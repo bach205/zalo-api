@@ -8,7 +8,7 @@ description: Xây dựng bot chào thành viên đến với nhóm
 
 {% code title="index.js" %}
 ```javascript
-import { GroupEventType, ThreadType, Zalo } from "zalo-api-final";
+import { GroupEventType, ThreadType, Zalo } from "zalo-api-sdk";
 import path from "path";
 
 const zalo = new Zalo();

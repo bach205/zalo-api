@@ -31,7 +31,7 @@ export type CustomAPICallback<T, K> = (props: CustomAPIProps<T, K>) => T | Promi
 Xây dựng api lấy avatar người dùng.
 
 ```typescript
-import type { API } from "zalo-api-final";
+import type { API } from "zalo-api-sdk";
 
 type GetUserAvatarResponse = string;
 type GetUserAvatarProps = {

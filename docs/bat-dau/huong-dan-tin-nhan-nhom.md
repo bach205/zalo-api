@@ -22,7 +22,7 @@ Mọi chi tiết dưới đây đã được đối chiếu với source (`src/a
 | Thông tin đăng nhập | `cookie`, `imei`, `userAgent` (xem mục 1) |
 
 Import trong repo này: `import { Zalo, ThreadType } from "../src/index.js"` (như `test/test.ts`).
-Khi dùng như thư viện: tên package trong `package.json` là `zalo-api-sdk`, nhưng các file docs cũ ghi `zalo-api-final`. Hãy kiểm tra tên package thực tế trước khi viết import.
+Khi dùng như thư viện: tên package trong `package.json` là `zalo-api-sdk`.
 
 ---
 

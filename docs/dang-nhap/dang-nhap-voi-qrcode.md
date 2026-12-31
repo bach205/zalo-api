@@ -6,7 +6,7 @@ description: Đăng nhập vào tài khoản Zalo cá nhân
 
 ### Đăng nhập
 
-<pre class="language-javascript" data-title="index.js"><code class="lang-javascript">import { Zalo } from "zalo-api-final";
+<pre class="language-javascript" data-title="index.js"><code class="lang-javascript">import { Zalo } from "zalo-api-sdk";
 
 const zalo = new Zalo({
     selfListen: false, // mặc định false, lắng nghe sự kiện của bản thân

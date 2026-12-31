@@ -37,7 +37,7 @@ export type EditReminderResponse = EditReminderUser | EditReminderGroup;
 ### Examples
 
 ```typescript
-import { ThreadType } from "zalo-api-final";
+import { ThreadType } from "zalo-api-sdk";
 
 const groupId = "0000000000000000000";
 const topicId = "";
