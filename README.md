@@ -4,6 +4,8 @@ Thư viện API Zalo **cá nhân** (không chính thức) cho JavaScript/TypeScr
 
 > ⚠️ Đây không phải API chính thức của Zalo. Sử dụng thư viện có thể vi phạm điều khoản dịch vụ và khiến tài khoản bị khóa. Bạn tự chịu trách nhiệm, không dùng để spam hay vi phạm pháp luật.
 
+Tài liệu đầy đủ: [bach205.gitbook.io/zalo-api-sdk](https://bach205.gitbook.io/zalo-api-sdk/)
+
 ## Cài đặt
 
 ```bash
