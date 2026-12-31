@@ -32,11 +32,11 @@
     },
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/bach205/zalo-api.git"
+        "url": "git+https://github.com/bach205/zalo-api-sdk.git"
     },
-    "homepage": "https://github.com/bach205/zalo-api",
+    "homepage": "https://github.com/bach205/zalo-api-sdk",
     "bugs": {
-        "url": "https://github.com/bach205/zalo-api/issues"
+        "url": "https://github.com/bach205/zalo-api-sdk/issues"
     },
     "engines": {
         "node": ">=18.0.0"
@@ -45,17 +45,10 @@
         "zalo-api-sdk",
         "zalo",
         "zalo-api",
-        "zalo-chat",
-        "zalo-bot",
         "zalo-automation",
-        "zalo cá nhân",
         "n8n-node",
-        "webhook",
         "multi-account",
-        "quản lý nhiều tài khoản",
-        "tự động hóa zalo",
-        "chatbot",
-        "bot zalo"
+        "api"
     ],
     "dependencies": {
         "crypto-js": "^4.2.0",
